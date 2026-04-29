@@ -9,94 +9,546 @@
 
 body {
   background-color: rgb(227, 32, 90);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 .container {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 40px;
+}
+
+/* 统计面板样式 */
+.stats-panel {
+  display: flex;
   justify-content: center;
   align-items: center;
-  margin-top: 20px;
-}
-
-.input-container {
+  gap: 30px;
+  background-color: #fff;
+  padding: 20px 40px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   width: 100%;
-  max-width: 500px;
+}
+
+.stat-item {
   text-align: center;
-  padding: 20px;
+  min-width: 100px;
 }
 
-.input-container input {
+.stat-label {
+  font-size: 14px;
+  color: #666;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #e3205a;
+}
+
+/* 搜索框样式 */
+.search-container {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.search-container input {
+  width: 100%;
+  padding: 14px 24px;
   border: none;
-  outline: none;
-  padding: 12px;
-  margin-block: 12px;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 16px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.input-container input[type="text"] {
-  width: 70%;
+.search-container input::placeholder {
+  color: #aaa;
+}
+
+/* 主内容区域 - 双列布局 */
+.main-content {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+}
+
+/* 输入区域样式 */
+.input-container {
+  flex: 0 0 350px;
+  text-align: center;
+  padding: 25px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 20px;
+  align-self: flex-start;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.input-container h1 {
+  color: #e3205a;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.input-container input[type="text"],
+.input-container input[type="date"],
+.input-container select,
+.input-container textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  outline: none;
+  padding: 12px 16px;
+  margin-block: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #f8f9fa;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-container input[type="text"]:focus,
+.input-container input[type="date"]:focus,
+.input-container select:focus,
+.input-container textarea:focus {
+  border-color: #e3205a;
+  box-shadow: 0 0 0 3px rgba(227, 32, 90, 0.1);
+  background-color: #fff;
+}
+
+/* 选择器组样式 */
+.select-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.select-group label {
+  font-size: 14px;
+  color: #555;
+  text-align: left;
+  font-weight: 500;
+}
+
+.select-group select,
+.select-group input[type="date"] {
+  margin: 0;
+  width: 100%;
+}
+
+/* 文本区域样式 */
+.textarea-group {
+  margin-bottom: 15px;
+}
+
+.textarea-group label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.textarea-group textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  margin: 0;
+}
+
+/* 按钮组样式 */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
 }
 
 .input-container input[type="button"] {
-  background-color: #3da33d;
+  background-color: #e3205a;
   color: #fff;
-  font-weight: 700;
-  margin-left: 8px;
+  font-weight: 600;
   cursor: pointer;
-  padding: 12px 24px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: background-color 0.3s, transform 0.2s;
+  width: 100%;
 }
 
 .input-container input[type="button"]:hover {
-  background-color: #60b160;
+  background-color: #c51a4d;
+  transform: translateY(-2px);
 }
 
+.input-container input[type="button"]:last-child {
+  background-color: #6c757d;
+}
+
+.input-container input[type="button"]:last-child:hover {
+  background-color: #5a6268;
+}
+
+/* 任务列表容器 */
+.todo-list-container {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+/* 任务列表样式 */
 ul {
-  width: 70%;
-  max-width: 450px;
-  /* display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center; */
+  width: 100%;
+  list-style: none;
 }
 
-ul li {
-  list-style-type: none;
-  cursor: pointer;
-  margin-block-end: 12px;
-  border-radius: 8px;
-  border: 0.125px solid #a19f9f;
-  padding: 6px 12px;
+.todo-item {
+  margin-block-end: 15px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  padding: 18px 20px;
   background-color: #ffffff;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  transition: background-color 0.5s;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  gap: 15px;
 }
 
-ul li:hover {
-  background-color: #cbcaca;
+.todo-item:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
 }
 
-ul li p {
+/* 任务内容样式 */
+.todo-content {
+  display: flex;
+  flex-direction: column;
   flex-grow: 1;
-  padding: 2px;
+  gap: 10px;
+  min-width: 0;
 }
+
+/* 任务行样式 */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 复选框样式 */
+.todo-checkbox {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #e3205a;
+  flex-shrink: 0;
+}
+
+/* 分类角标样式 */
+.category-badge {
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.badge-work {
+  background-color: #3498db; /* 蓝色 - 工作 */
+}
+
+.badge-life {
+  background-color: #27ae60; /* 绿色 - 生活 */
+}
+
+.badge-study {
+  background-color: #9b59b6; /* 紫色 - 学习 */
+}
+
+/* 优先级星标样式 */
+.priority-star {
+  font-size: 18px;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.star-high {
+  color: #e74c3c; /* 红色 - 高优先级 */
+}
+
+.star-medium {
+  color: #f39c12; /* 橙色 - 中优先级 */
+}
+
+.star-low {
+  color: #95a5a6; /* 灰色 - 低优先级 */
+}
+
+/* 任务文本样式 */
+.task-text {
+  font-size: 16px;
+  color: #333;
+  flex-grow: 1;
+  word-break: break-word;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 截止日期和备注样式 */
+.due-date,
+.task-notes {
+  font-size: 13px;
+  color: #777;
+  font-style: italic;
+  margin-left: 34px; /* 对齐复选框 */
+  line-height: 1.4;
+}
+
+/* 过期任务样式 */
+.todo-item.overdue {
+  border-left: 5px solid #e74c3c;
+  background-color: #fff5f5;
+}
+
+.todo-item.overdue .due-date {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* 已完成任务样式 */
+.todo-item.completed {
+  opacity: 0.7;
+  background-color: #f8f9fa;
+}
+
+.todo-item.completed .task-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.todo-item.completed .due-date,
+.todo-item.completed .task-notes {
+  color: #aaa;
+}
+
+/* 按钮容器样式 */
+.button-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 .btn {
   border: none;
   outline: none;
-  font-size: 16px;
+  font-size: 14px;
   background: none;
   font-weight: 600;
   cursor: pointer;
-  padding: 8px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+  white-space: nowrap;
 }
 
 .deleteBtn {
-  color: #ff0000;
+  color: #e74c3c;
+}
+
+.deleteBtn:hover {
+  background-color: #fee;
+  color: #c0392b;
 }
 
 .editBtn {
-  color: #008000;
+  color: #27ae60;
+}
+
+.editBtn:hover {
+  background-color: #e8f5e9;
+  color: #1e8449;
+}
+
+/* 滚动条样式优化 */
+.todo-list-container::-webkit-scrollbar,
+.input-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.todo-list-container::-webkit-scrollbar-track,
+.input-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.todo-list-container::-webkit-scrollbar-thumb,
+.input-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+}
+
+.todo-list-container::-webkit-scrollbar-thumb:hover,
+.input-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .container {
+    padding: 15px 20px;
+  }
+  
+  .main-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .input-container {
+    flex: none;
+    width: 100%;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .todo-list-container {
+    max-height: none;
+    overflow-y: visible;
+  }
+  
+  .stats-panel {
+    padding: 15px 20px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 10px 15px;
+  }
+  
+  .stats-panel {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .stat-label {
+    margin-bottom: 0;
+  }
+  
+  .stat-value {
+    font-size: 24px;
+  }
+  
+  .input-container {
+    padding: 20px;
+  }
+  
+  .input-container h1 {
+    font-size: 22px;
+  }
+  
+  .todo-item {
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+  
+  .button-container {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .due-date,
+  .task-notes {
+    margin-left: 0;
+  }
+  
+  .task-row {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .stats-panel {
+    padding: 12px;
+  }
+  
+  .stat-value {
+    font-size: 20px;
+  }
+  
+  .search-container input {
+    padding: 12px 16px;
+  }
+  
+  .input-container {
+    padding: 15px;
+  }
+  
+  .input-container h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .todo-item {
+    padding: 12px;
+    margin-block-end: 10px;
+  }
+  
+  .task-text {
+    font-size: 15px;
+  }
+  
+  .category-badge {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+  
+  .priority-star {
+    font-size: 16px;
+  }
+  
+  .btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
 }
