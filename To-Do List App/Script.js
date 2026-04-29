@@ -43,6 +43,64 @@ const formatDate = (dateStr) => {
     return `${year}-${month}-${day}`;
 };
 
+// 数据迁移：将旧格式数据转换为新格式
+const migrateLocalTodos = () => {
+    const rawTodos = localStorage.getItem("todos");
+    if (!rawTodos) return;
+    
+    try {
+        const todos = JSON.parse(rawTodos);
+        
+        // 检查是否是旧格式（字符串数组）
+        if (Array.isArray(todos) && todos.length > 0 && typeof todos[0] === 'string') {
+            console.log('检测到旧格式数据，开始迁移...');
+            
+            // 转换为新格式
+            const migratedTodos = todos.map((todoText, index) => ({
+                id: generateId(),
+                text: todoText,
+                category: 'work',
+                priority: 'medium',
+                dueDate: null,
+                notes: null,
+                completed: false,
+                createdAt: new Date().toISOString()
+            }));
+            
+            // 保存迁移后的数据
+            localStorage.setItem("todos", JSON.stringify(migratedTodos));
+            console.log(`已迁移 ${migratedTodos.length} 条数据`);
+        }
+        // 检查是否是对象数组但缺少id字段
+        else if (Array.isArray(todos) && todos.length > 0 && typeof todos[0] === 'object') {
+            let needsUpdate = false;
+            const updatedTodos = todos.map(todo => {
+                if (!todo.id) {
+                    needsUpdate = true;
+                    return {
+                        ...todo,
+                        id: generateId(),
+                        category: todo.category || 'work',
+                        priority: todo.priority || 'medium',
+                        dueDate: todo.dueDate || null,
+                        notes: todo.notes || null,
+                        completed: todo.completed || false,
+                        createdAt: todo.createdAt || new Date().toISOString()
+                    };
+                }
+                return todo;
+            });
+            
+            if (needsUpdate) {
+                localStorage.setItem("todos", JSON.stringify(updatedTodos));
+                console.log('已更新缺失id的任务数据');
+            }
+        }
+    } catch (error) {
+        console.error('数据迁移失败:', error);
+    }
+};
+
 // 获取本地存储中的所有任务
 const getLocalTodos = () => {
     let todos;
@@ -80,6 +138,9 @@ const deleteLocalTodo = (id) => {
 
 // 初始化应用
 document.addEventListener('DOMContentLoaded', () => {
+    // 先执行数据迁移
+    migrateLocalTodos();
+    
     // 获取DOM元素
     const inputBox = document.getElementById('inputBox');
     const addBtn = document.getElementById('addBtn');
@@ -122,8 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // 填充表单用于编辑
     const fillFormForEdit = (todo) => {
         inputBox.value = todo.text;
-        categorySelect.value = todo.category;
-        prioritySelect.value = todo.priority;
+        categorySelect.value = todo.category || 'work';
+        prioritySelect.value = todo.priority || 'medium';
         dueDateInput.value = todo.dueDate || '';
         notesInput.value = todo.notes || '';
         addBtn.value = '更新任务';
@@ -133,23 +194,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 创建任务元素
     const createTodoElement = (todo) => {
+        // 确保todo对象有所有必要的字段
+        const safeTodo = {
+            id: todo.id || generateId(),
+            text: todo.text || '',
+            category: todo.category || 'work',
+            priority: todo.priority || 'medium',
+            dueDate: todo.dueDate || null,
+            notes: todo.notes || null,
+            completed: todo.completed || false,
+            createdAt: todo.createdAt || new Date().toISOString()
+        };
+
         const li = document.createElement('li');
         li.classList.add('todo-item');
-        li.dataset.id = todo.id;
+        li.dataset.id = safeTodo.id;
         
         // 应用分类样式
-        li.classList.add(`category-${todo.category}`);
+        li.classList.add(`category-${safeTodo.category}`);
         
         // 应用优先级样式
-        li.classList.add(`priority-${todo.priority}`);
+        li.classList.add(`priority-${safeTodo.priority}`);
         
         // 检查是否过期
-        if (isOverdue(todo.dueDate) && !todo.completed) {
+        if (isOverdue(safeTodo.dueDate) && !safeTodo.completed) {
             li.classList.add('overdue');
         }
         
         // 检查是否完成
-        if (todo.completed) {
+        if (safeTodo.completed) {
             li.classList.add('completed');
         }
 
@@ -165,44 +238,44 @@ document.addEventListener('DOMContentLoaded', () => {
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.classList.add('todo-checkbox');
-        checkbox.checked = todo.completed;
+        checkbox.checked = safeTodo.completed;
         taskRow.appendChild(checkbox);
 
         // 分类角标
         const categoryBadge = document.createElement('span');
-        categoryBadge.classList.add('category-badge', `badge-${todo.category}`);
-        categoryBadge.textContent = getCategoryName(todo.category);
+        categoryBadge.classList.add('category-badge', `badge-${safeTodo.category}`);
+        categoryBadge.textContent = getCategoryName(safeTodo.category);
         taskRow.appendChild(categoryBadge);
 
         // 优先级星标
         const priorityStar = document.createElement('span');
-        priorityStar.classList.add('priority-star', `star-${todo.priority}`);
-        priorityStar.textContent = todo.priority === 'high' ? '★★★' : 
-                                    todo.priority === 'medium' ? '★★' : '★';
+        priorityStar.classList.add('priority-star', `star-${safeTodo.priority}`);
+        priorityStar.textContent = safeTodo.priority === 'high' ? '★★★' : 
+                                    safeTodo.priority === 'medium' ? '★★' : '★';
         taskRow.appendChild(priorityStar);
 
         // 任务文本
         const taskText = document.createElement('p');
         taskText.classList.add('task-text');
-        taskText.textContent = todo.text;
+        taskText.textContent = safeTodo.text;
         taskRow.appendChild(taskText);
 
         // 将任务行添加到内容容器
         todoContent.appendChild(taskRow);
 
         // 截止日期显示
-        if (todo.dueDate) {
+        if (safeTodo.dueDate) {
             const dueDateSpan = document.createElement('span');
             dueDateSpan.classList.add('due-date');
-            dueDateSpan.textContent = `截止: ${formatDate(todo.dueDate)}`;
+            dueDateSpan.textContent = `截止: ${formatDate(safeTodo.dueDate)}`;
             todoContent.appendChild(dueDateSpan);
         }
 
         // 备注显示
-        if (todo.notes) {
+        if (safeTodo.notes) {
             const notesSpan = document.createElement('span');
             notesSpan.classList.add('task-notes');
-            notesSpan.textContent = `备注: ${todo.notes}`;
+            notesSpan.textContent = `备注: ${safeTodo.notes}`;
             todoContent.appendChild(notesSpan);
         }
 
@@ -340,6 +413,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!todoItem) return;
         
         const todoId = todoItem.dataset.id;
+        
+        if (!todoId) {
+            console.error('任务ID未找到');
+            return;
+        }
         
         // 点击复选框
         if (e.target.classList.contains('todo-checkbox')) {
