@@ -9,17 +9,82 @@
 </head>
 <body>
     <div class="container">
-        <div class="input-container">
-            <h1>My To Do List</h1>
-            <input type="text" placeholder="Add a new to do..." id="inputBox">
-            <input type="button" value="Add" id="addBtn">
+        <!-- 统计面板 -->
+        <div class="stats-panel" id="statsPanel">
+            <div class="stat-item">
+                <span class="stat-label">总任务数:</span>
+                <span class="stat-value" id="totalTasks">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">已完成:</span>
+                <span class="stat-value" id="completedTasks">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">完成率:</span>
+                <span class="stat-value" id="completionRate">0%</span>
+            </div>
         </div>
 
-        <ul class="todoList" id="todoList">
-            <!-- <li><p>Task1</p></li>
-            <li>Task2</li>
-            <li>Task3</li> -->
-        </ul>
+        <!-- 搜索框 -->
+        <div class="search-container">
+            <input type="text" placeholder="搜索任务..." id="searchBox">
+        </div>
+
+        <!-- 主内容区域 - 双列布局 -->
+        <div class="main-content">
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <h1>My To Do List</h1>
+                
+                <!-- 任务输入 -->
+                <input type="text" placeholder="添加新任务..." id="inputBox">
+                
+                <!-- 分类选择器 -->
+                <div class="select-group">
+                    <label for="categorySelect">分类:</label>
+                    <select id="categorySelect">
+                        <option value="work">工作</option>
+                        <option value="life">生活</option>
+                        <option value="study">学习</option>
+                    </select>
+                </div>
+                
+                <!-- 优先级选择器 -->
+                <div class="select-group">
+                    <label for="prioritySelect">优先级:</label>
+                    <select id="prioritySelect">
+                        <option value="high">高</option>
+                        <option value="medium">中</option>
+                        <option value="low">低</option>
+                    </select>
+                </div>
+                
+                <!-- 截止日期选择器 -->
+                <div class="select-group">
+                    <label for="dueDate">截止日期:</label>
+                    <input type="date" id="dueDate">
+                </div>
+                
+                <!-- 备注输入 -->
+                <div class="textarea-group">
+                    <label for="notes">备注:</label>
+                    <textarea id="notes" placeholder="添加任务备注..."></textarea>
+                </div>
+                
+                <div class="button-group">
+                    <input type="button" value="添加任务" id="addBtn">
+                    <input type="button" value="清空已完成" id="clearCompletedBtn">
+                </div>
+            </div>
+
+            <!-- 任务列表容器 -->
+            <div class="todo-list-container">
+                <!-- 任务列表 -->
+                <ul class="todoList" id="todoList">
+                    <!-- 任务项将通过JavaScript动态添加 -->
+                </ul>
+            </div>
+        </div>
     </div>
 
     <script src="Script.js"></script>
